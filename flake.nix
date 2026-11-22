@@ -1,7 +1,7 @@
 {
   description = "Oscar Berge NixOS config";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
   outputs =
     { nixpkgs, ... }:
