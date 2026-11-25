@@ -106,6 +106,18 @@ in
     extraPackages = [ ];
   };
 
+  xdg.portal = {
+    config.sway.default = lib.mkForce [
+      "wlr"
+      "gtk"
+    ];
+
+    wlr.settings.screencast = {
+      output_name = "eDP-1";
+      chooser_type = "none";
+    };
+  };
+
   programs.dconf.enable = true;
 
   services.greetd = {
@@ -116,7 +128,6 @@ in
     };
   };
 
-  # Audio
   services.pipewire = {
     enable = true;
     pulse.enable = true;
