@@ -93,32 +93,13 @@ in
   # Security
   security = {
     sudo.wheelNeedsPassword = false;
-    pam.services.waylock = { };
-    polkit.enable = true; # Polkit daemon
-    soteria.enable = true; # Polkit agent
+    polkit.enable = true;
+    pam.services.hyprlock = { };
     rtkit.enable = true;
   };
 
-  # Desktop: Sway, login & session
-  programs.sway = {
-    enable = true;
-    wrapperFeatures.gtk = true;
-    extraPackages = [ ];
-  };
-
-  xdg.portal = {
-    config.sway.default = lib.mkForce [
-      "wlr"
-      "gtk"
-    ];
-
-    wlr.settings.screencast = {
-      output_name = "eDP-1";
-      chooser_type = "none";
-    };
-  };
-
-  programs.dconf.enable = true;
+  # Desktop
+  programs.hyprland.enable = true;
 
   services.greetd = {
     enable = true;
