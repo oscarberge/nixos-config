@@ -37,6 +37,21 @@ in
     ../../pkgs/ntnu-vpn
   ];
 
+  # Work around RTL8852CE Bluetooth audio dropouts during Wi-Fi downloads.
+  # Omit rtw8852c_fw-{1,2}.bin so the driver falls back to rtw8852c_fw.bin.
+  # Retest without this overlay after a kernel or firmware update.
+  nixpkgs.overlays = [
+    (_final: prev: {
+      linux-firmware = prev.linux-firmware.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          fw="$out/lib/firmware/rtw89"
+          test -f "$fw/rtw8852c_fw.bin"
+          rm -f "$fw"/rtw8852c_fw-{1,2}.bin{,.xz,.zst}
+        '';
+      });
+    })
+  ];
+
   # Nix
   nix.settings.experimental-features = [
     "nix-command"
