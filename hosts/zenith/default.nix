@@ -32,10 +32,7 @@ let
     };
 in
 {
-  imports = [
-    ./hardware-configuration.nix
-    ../../pkgs/ntnu-vpn
-  ];
+  imports = [ ./hardware-configuration.nix ];
 
   # Work around RTL8852CE Bluetooth audio dropouts during Wi-Fi downloads.
   # Omit rtw8852c_fw-{1,2}.bin so the driver falls back to rtw8852c_fw.bin.
@@ -69,7 +66,10 @@ in
   # Networking
   networking = {
     hostName = "zenith";
-    networkmanager.enable = true;
+    networkmanager = {
+      enable = true;
+      plugins = [ pkgs.networkmanager-openconnect ];
+    };
   };
 
   # Locale, time & console
