@@ -113,13 +113,18 @@ in
     rtkit.enable = true;
   };
 
+  # Programs
+  environment.systemPackages = with pkgs; [
+    xwayland-satellite
+  ];
+
   # Desktop
-  programs.hyprland.enable = true;
+  programs.niri.enable = true;
 
   services.greetd = {
     enable = true;
     settings.default_session = {
-      command = "${pkgs.tuigreet}/bin/tuigreet --remember --remember-session --time --asterisks";
+      command = "${lib.getExe' pkgs.tuigreet "tuigreet"} --remember --remember-session --time --asterisks";
       user = "greeter";
     };
   };
