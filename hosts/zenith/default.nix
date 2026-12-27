@@ -167,6 +167,8 @@ in
   services.openssh.enable = true;
   virtualisation.docker.enable = true;
   programs.localsend.enable = true;
+  services.printing.enable = true;
+  services.avahi.enable = true;
 
   # State version
   # Do NOT change this after the initial install. It does not affect which
